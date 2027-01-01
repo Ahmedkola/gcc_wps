@@ -1,0 +1,14 @@
+# Design decisions proposed in Phase 0
+
+| ID | Decision | Basis |
+| --- | --- | --- |
+| D-01 | Use app-owned DocTypes, controllers, fixtures, patches and explicit Desk actions. Use native document events where needed and test permissions on each framework version. | HRMS owns calculation and accounting. A local custom app already overrides Payroll Entry on one site. |
+| D-02 | Reuse Employee, Company, Payroll Entry, Salary Slip, Bank Account, Salary Component, Currency, Journal Entry and Bank Transaction through links. Add effective-dated WPS profiles only for scope, statutory identifiers and provider-specific fields. | Core bank and employer fields cannot model all authority identifiers and provider channels. Historical exports must keep their exact resolved values. |
+| D-03 | Bind exports to an explicit provider and immutable format version. Allow reusable country validation beneath provider codecs. | UAE guides differ in EVP use and Qatar materials mention version-dependent validation. |
+| D-04 | Require reviewed source evidence and provider acceptance before production activation. Persist the rule date or date basis used and the format approver. | Public technical documents establish candidate rules. Operational acceptance depends on the actual channel and account enrollment. |
+| D-05 | Run a user-initiated export after payroll is available. Check coverage, source permissions, eligibility and input freshness before locking an export revision. | Payroll Entry submission creates slips, and the later slip submission routine can partly succeed. |
+| D-06 | Maintain independent file, provider, payment, compliance and ERP reconciliation states. Link to ERPNext vouchers and reconciliation records. | Processing acknowledgement, worker credit, Mudad status and posted accounting represent different events. |
+| D-07 | For Saudi Arabia, preserve bank-authenticated output unchanged and track its origin and Mudad receipt. Any future signature verification would use the documented bank mechanism and established libraries. | Employer payroll input precedes the bank-controlled compliance artifact. |
+| D-08 | Treat public as public source. Keep Desk permissions and payroll files private. Use synthetic-only release fixtures and require an agreed licence, publisher and public destination. | Public distribution and employee data access have different requirements. |
+| D-09 | Keep separate v15 and v16 runtime evidence. Use upstream source comparison to identify compatibility tests. | The original bench runs v16. Phase 1 established a separate v15 bench for independent checks. |
+| D-10 | Phase 1 uses GPL-3.0-only and GCC WPS Contributors as provisional public-source metadata. | The distribution target is public source. The project owner can confirm the publisher and licence before release. |

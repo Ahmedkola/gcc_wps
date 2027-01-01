@@ -1,0 +1,37 @@
+[
+  {
+    "doctype": "Role",
+    "name": "WPS Configuration Manager",
+    "role_name": "WPS Configuration Manager",
+    "desk_access": 1,
+    "disabled": 0
+  },
+  {
+    "doctype": "Role",
+    "name": "WPS Payroll Maker",
+    "role_name": "WPS Payroll Maker",
+    "desk_access": 1,
+    "disabled": 0
+  },
+  {
+    "doctype": "Role",
+    "name": "WPS Payroll Approver",
+    "role_name": "WPS Payroll Approver",
+    "desk_access": 1,
+    "disabled": 0
+  },
+  {
+    "doctype": "Role",
+    "name": "WPS Finance",
+    "role_name": "WPS Finance",
+    "desk_access": 1,
+    "disabled": 0
+  },
+  {
+    "doctype": "Role",
+    "name": "WPS Auditor",
+    "role_name": "WPS Auditor",
+    "desk_access": 1,
+    "disabled": 0
+  }
+]

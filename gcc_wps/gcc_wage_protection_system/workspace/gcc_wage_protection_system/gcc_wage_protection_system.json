@@ -1,0 +1,56 @@
+{
+  "doctype": "Workspace",
+  "name": "GCC Wage Protection System",
+  "title": "GCC Wage Protection System",
+  "label": "GCC Wage Protection System",
+  "module": "GCC Wage Protection System",
+  "app": "gcc_wps",
+  "type": "Workspace",
+  "standard": 1,
+  "public": 1,
+  "is_hidden": 0,
+  "icon": "wallet",
+  "content": "[{\"id\":\"gcc-wps-payroll-entry\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payroll Entry\",\"col\":4}},{\"id\":\"gcc-wps-salary-slip\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Salary Slip\",\"col\":4}},{\"id\":\"gcc-wps-journal-entry\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Journal Entry\",\"col\":4}},{\"id\":\"gcc-wps-guide\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"WPS Guide\",\"col\":4}}]",
+  "roles": [
+    {
+      "role": "WPS Configuration Manager"
+    },
+    {
+      "role": "WPS Payroll Maker"
+    },
+    {
+      "role": "WPS Payroll Approver"
+    },
+    {
+      "role": "WPS Finance"
+    },
+    {
+      "role": "WPS Auditor"
+    }
+  ],
+  "shortcuts": [
+    {
+      "type": "DocType",
+      "link_to": "Payroll Entry",
+      "label": "Payroll Entry",
+      "doc_view": "List"
+    },
+    {
+      "type": "DocType",
+      "link_to": "Salary Slip",
+      "label": "Salary Slip",
+      "doc_view": "List"
+    },
+    {
+      "type": "DocType",
+      "link_to": "Journal Entry",
+      "label": "Journal Entry",
+      "doc_view": "List"
+    },
+    {
+      "type": "Page",
+      "link_to": "gcc-wps-guide",
+      "label": "WPS Guide"
+    }
+  ]
+}

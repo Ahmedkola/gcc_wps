@@ -1,0 +1,25 @@
+{
+  "doctype": "Page",
+  "name": "gcc-wps-guide",
+  "page_name": "gcc-wps-guide",
+  "title": "WPS Guide",
+  "module": "GCC Wage Protection System",
+  "standard": "Yes",
+  "roles": [
+    {
+      "role": "WPS Configuration Manager"
+    },
+    {
+      "role": "WPS Payroll Maker"
+    },
+    {
+      "role": "WPS Payroll Approver"
+    },
+    {
+      "role": "WPS Finance"
+    },
+    {
+      "role": "WPS Auditor"
+    }
+  ]
+}
