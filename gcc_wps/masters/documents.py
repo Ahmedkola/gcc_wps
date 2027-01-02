@@ -49,7 +49,7 @@ class Settings(PermissionCheckedDocument):
     def validate(self):
         assert_write(self, self.get_doc_before_save() or self)
         if cint(self.production_formats_enabled) or cint(self.production_environment):
-            reject("Production formats and environments cannot be enabled in Phase 2.")
+            reject("Production formats and environments cannot be enabled.")
 
 
 class WPSMaster(PermissionCheckedDocument):

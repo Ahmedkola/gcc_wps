@@ -61,11 +61,13 @@ class Fixtures(SyntheticRecords):
         frappe.db.rollback()
         batches = frappe.get_all(BATCH, filters={"company": self.company_a}, pluck="name")
         for name in batches:
+            frappe.db.delete("Comment", {"reference_doctype": BATCH, "reference_name": name})
             for file in frappe.get_all("File", filters={"attached_to_doctype": BATCH, "attached_to_name": name},
                                        pluck="name"):
                 doc = frappe.get_doc("File", file)
-                doc._delete_file_on_disk()
                 frappe.db.delete("File", {"name": file})
+                if not frappe.db.exists("File", {"file_url": doc.file_url}):
+                    doc.delete_file_data_content()
             frappe.db.delete(LINE, {"parent": name, "parenttype": BATCH})
             frappe.db.delete(BATCH, {"name": name})
         frappe.db.commit()

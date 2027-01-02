@@ -15,7 +15,7 @@ FINANCE = "WPS Finance"
 OPERATORS = {"WPS Payroll Maker", "WPS Payroll Approver", "WPS Auditor", FINANCE}
 SENSITIVE_FIELDS = {
     EMPLOYER: ("registration_id", "payer_code", "bank_account"),
-    EMPLOYEE: ("identity_value", "account_value"),
+    EMPLOYEE: ("identity_value", "account_value", "routing_code"),
 }
 
 SCOPES = {

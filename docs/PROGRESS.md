@@ -1,5 +1,24 @@
 # Progress
 
+## Phase 4 — ADCB PROCASH synthetic SIF implemented
+
+The owner selected ADCB PROCASH as the first UAE channel. The app can generate the September 2026 EDR/SCR variant and the EDR/EVP/SCR variant through the existing maker/approver flow on test sites. It uses effective-dated employee routing, the linked employer Bank Account IBAN, version-specific component mappings, exact AED cents and reconciled SCR totals. Artifacts are private. The UAE generation timestamp determines the filename. A same-second filename collision fails safely, and retries verify the existing bytes. [Setup and acceptance notes](ADCB_PROCASH.md)
+
+The ADCB suite passed on both Phase 3 fresh test sites after migration. It checks exact SIF bytes for both variants, filename collisions, same-minute revisions with identical bytes, rollback and retry, stale funding details, withheld and fractional leave cases, private HTTP downloads, blocked file aliases and the closed production gate. The Phase 3 synthetic suite and native payroll submission smoke passed on both sites. The Phase 2 integrity and route suites passed on both migrated Phase 2 fresh sites.
+
+```sh
+# From each matching v15 or v16 bench using its corresponding synthetic site.
+bench --site "$phase3_fresh_site" migrate
+bench --site "$phase3_fresh_site" execute gcc_wps.tests.phase_4.run
+bench --site "$phase3_fresh_site" execute gcc_wps.tests.phase_3.run
+bench --site "$phase3_fresh_site" execute gcc_wps.tests.phase_3_native.run
+bench --site "$phase2_fresh_site" migrate
+bench --site "$phase2_fresh_site" execute gcc_wps.tests.phase_2.run_integrity
+bench --site "$phase2_fresh_site" execute gcc_wps.tests.phase_2.run_routes
+```
+
+Production remains closed. ADCB acceptance evidence for the enrolled channel, confirmation of byte and routing conventions, and approved payable and roster policies are pending. Emirates Islamic remains a specification baseline.
+
 ## Phase 3 — Batch preparation and synthetic artifacts approved
 
 The owner accepted Phase 2 and approved Phase 3 after independent verification on both supported major versions. Phase 3 adds the native **Prepare WPS Batch** action on submitted Payroll Entry and app-owned WPS Batch and WPS Batch Line DocTypes. Payroll Entry continues to use its installed controller.

@@ -18,6 +18,7 @@
     "beneficiary_name",
     "account_type",
     "account_value",
+    "routing_code",
     "account_currency",
     "valid_from",
     "valid_to",
@@ -90,6 +91,12 @@
       "fieldtype": "Data",
       "label": "Account Value",
       "reqd": 1,
+      "permlevel": 1
+    },
+    {
+      "fieldname": "routing_code",
+      "fieldtype": "Data",
+      "label": "WPS Routing Code",
       "permlevel": 1
     },
     {

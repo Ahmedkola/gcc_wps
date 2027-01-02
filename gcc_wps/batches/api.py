@@ -1,12 +1,15 @@
 import hashlib
 import json
+from datetime import datetime
 from decimal import Decimal
 from functools import wraps
+from pathlib import Path
 
 import frappe
 from frappe import _
 from frappe.utils import getdate, now_datetime
 
+from gcc_wps.batches import adcb
 from gcc_wps.batches.adapters import REGISTRY
 from gcc_wps.batches.extraction import collect, effective_format, resolve_employer
 from gcc_wps.batches.permissions import APPROVER, BATCH, MAKER, companies, deny, internal_write, native
@@ -79,7 +82,7 @@ def require_latest(batch):
 
 
 def verify_fresh(entry, batch):
-    fields, _, snapshot = collect(entry, batch.employer_profile, batch.export_format, batch.payment_date)
+    fields, _rows, snapshot = collect(entry, batch.employer_profile, batch.export_format, batch.payment_date)
     if digest(snapshot) != batch.source_digest or snapshot != batch.snapshot:
         frappe.throw(_("WPS inputs changed. Prepare a new revision before proceeding."))
     if not fields["payable_basis"] or fields["payable_total"] is None:
@@ -178,40 +181,59 @@ def generate(name: str):
     if not batch.approved_by or batch.approved_digest != batch.source_digest:
         frappe.throw(_("Approve the WPS batch before generating a fixture."))
     fields = verify_fresh(entry, batch)
-    adapter = REGISTRY[fields["payable_basis"]]
-    lines = json.loads(batch.snapshot)["lines"]
-    content = adapter(batch, lines)
-    rendered = json.loads(content)
-    expected = [line["payable"] for line in lines]
-    if (rendered["amounts"] != expected or rendered["count"] != len(lines)
-            or Decimal(rendered["total"]) != Decimal(batch.payable_total)):
+    basis = fields["payable_basis"]
+    existing = frappe.get_doc("File", batch.artifact, for_update=True) if batch.artifact else None
+    snapshot = json.loads(batch.snapshot)
+    is_adcb = basis in adcb.ADCB_FORMATS
+    created = None
+    if is_adcb:
+        created = adcb.creation_time(existing.file_name) if existing else datetime.now(adcb.DUBAI)
+        if created is None:
+            frappe.throw(_("The stored fixture has an invalid ADCB filename."))
+    filename, content, count, total = REGISTRY[basis](batch, snapshot, created=created)
+    if count != len(snapshot["lines"]) or Decimal(total) != Decimal(batch.payable_total):
         frappe.throw(_("The fixture failed artifact reconciliation."))
     checksum = hashlib.sha256(content).hexdigest()
-    if batch.artifact:
-        existing = frappe.get_doc("File", batch.artifact, for_update=True)
+    if existing:
         if (not existing.is_private or existing.attached_to_doctype != BATCH
                 or existing.attached_to_name != batch.name or existing.get_content() not in (content, content.decode())
                 or batch.artifact_digest != checksum or batch.artifact_size != len(content)
-                or existing.file_size != len(content) or batch.artifact_count != rendered["count"]
+                or existing.file_size != len(content) or batch.artifact_count != count
+                or (is_adcb and (existing.file_name != filename or existing.file_url != f"/private/files/{filename}"))
                 or Decimal(batch.artifact_total) != Decimal(batch.payable_total)):
             frappe.throw(_("The stored fixture failed artifact integrity verification."))
         return batch.artifact
 
+    if is_adcb:
+        # collect() holds the UAE country lock through commit, serializing ADCB filename reservations.
+        path = Path(frappe.get_site_path("private", "files", filename))
+        if (frappe.db.get_value("File", {"file_name": filename, "is_private": 1}, "name", for_update=True)
+                or path.exists()):
+            frappe.throw(_("The ADCB filename is already in use. Retry generation in the next second."))
     artifact = frappe.get_doc({
         "doctype": "File", "owner": "Administrator", "is_private": 1,
         "attached_to_doctype": BATCH, "attached_to_name": batch.name,
-        "file_name": f"wps-synthetic-{batch.name}.json", "content": content,
+        "file_name": filename, "content": content,
     })
     with internal_write(artifact):
+        if is_adcb:
+            # ADCB filenames include seconds, while the SCR only includes minutes.
+            # Store identical bytes separately so Frappe cannot alias a different batch's file.
+            # Frappe's rollback cleanup groups by content hash, but this path is unique.
+            frappe.db.after_rollback.add(lambda: path.unlink(missing_ok=True))
+            artifact.save_file(content=content, ignore_existing_file_check=True)
+            artifact.flags.copy_from_existing_file = True
         artifact.insert(ignore_permissions=True)
+    if is_adcb and (artifact.file_name != filename or artifact.file_url != f"/private/files/{filename}"):
+        frappe.throw(_("The ADCB fixture could not be stored under its required filename."))
     # File's native owner shortcut would otherwise survive a revoked Company grant.
     frappe.db.set_value("File", artifact.name, "owner", "Administrator", update_modified=False)
     frappe.clear_document_cache("File", artifact.name)
     batch.artifact = artifact.name
     batch.artifact_digest = checksum
     batch.artifact_size = len(content)
-    batch.artifact_count = rendered["count"]
-    batch.artifact_total = rendered["total"]
+    batch.artifact_count = count
+    batch.artifact_total = total
     batch.phase_state = "Fixture generated"
     persist(batch)
     return artifact.name

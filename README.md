@@ -11,4 +11,6 @@ bench --site your-test-site migrate
 
 Assign a WPS role to a Desk user to show the workspace and grant access to the relevant companies. Give each user the standard roles and Company permissions they need for Payroll Entry, Salary Slip and Journal Entry. A WPS Payroll Maker can use **Prepare WPS Batch** on a submitted Payroll Entry once the applicable WPS configuration is in place.
 
+The [ADCB PROCASH setup guide](docs/ADCB_PROCASH.md) covers synthetic UAE SIF generation with or without an EVP breakdown.
+
 See the [development plan](docs/PLAN.md), [verification status](docs/PROGRESS.md) and [specification register](specs/README.md). The source uses GPL-3.0-only. [Licence](license.txt)

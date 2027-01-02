@@ -4,6 +4,7 @@ from contextvars import ContextVar
 import frappe
 from frappe import _
 
+from gcc_wps.batches.adcb import FILENAME as ADCB_FILENAME
 from gcc_wps.masters.permissions import company_grants, defer_permission, sql_names
 
 BATCH = "WPS Batch"
@@ -57,10 +58,13 @@ def protect_file(doc, method=None):
 
 
 def protected_file(doc):
+    file_url = doc.file_url or ""
     return (
         doc.attached_to_doctype == BATCH
         or (doc.file_name or "").startswith("wps-synthetic-")
-        or (doc.file_url or "").startswith("/private/files/wps-synthetic-")
+        or file_url.startswith("/private/files/wps-synthetic-")
+        or (file_url.startswith("/private/files/") and ADCB_FILENAME.fullmatch(file_url.rsplit("/", 1)[-1])
+            and frappe.db.exists("File", {"file_url": file_url, "attached_to_doctype": BATCH}))
     )
 
 

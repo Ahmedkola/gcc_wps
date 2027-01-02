@@ -6,7 +6,8 @@ import frappe
 from frappe import _
 from frappe.utils import cint, getdate
 
-from gcc_wps.batches.adapters import FIXTURE_KEY, FIXTURE_PREFIX, SCALE, fixture_allowed
+from gcc_wps.batches import adcb
+from gcc_wps.batches.adapters import SCALE, fixture_basis
 from gcc_wps.batches.permissions import companies, deny, native
 from gcc_wps.batches.vouchers import observe
 from gcc_wps.masters.constants import COUNTRY, EMPLOYEE, EMPLOYER, FORMAT, MAPPING, PROVIDER
@@ -156,7 +157,7 @@ def component_facts(slip, employer, export_format, date, issues):
     return facts
 
 
-def normalized_line(entry, employee, slips, duplicate, context, fixture):
+def normalized_line(entry, employee, slips, duplicate, context, basis):
     date, employer, _, _, export_format = context
     issues = set()
     if duplicate:
@@ -182,6 +183,7 @@ def normalized_line(entry, employee, slips, duplicate, context, fixture):
     line["source_references"] = encode(source)
     identity = None
     source_amounts = None
+    adcb_employee = None
     if len(submitted) == 1:
         slip = submitted[0]
         line.update({key: amount(slip.get(key)) for key in (*AMOUNTS, *DAYS)})
@@ -207,12 +209,19 @@ def normalized_line(entry, employee, slips, duplicate, context, fixture):
         else:
             issues.add("invalid_net")
 
-        if fixture:
+        if basis:
             validate_fixture(slip, components, net, issues)
-            if not issues:
+            if basis in adcb.ADCB_FORMATS:
+                adcb_employee = adcb.prepare_employee(basis, line, components, identity, issues)
+                if adcb_employee:
+                    line["payable"] = adcb.money(net)
+            elif not issues:
                 line["payable"] = format(Decimal(0) if withheld else net, ".3f")
     line["issues"] = ", ".join(sorted(issues))
-    return line, {"source_amounts": source_amounts, "identity": identity}
+    if identity and export_format.adapter_key not in adcb.ADCB_FORMATS:
+        # Keep snapshots prepared before the optional routing field readable.
+        identity.pop("routing_code", None)
+    return line, {"source_amounts": source_amounts, "identity": identity}, adcb_employee
 
 
 def validate_fixture(slip, components, net, issues):
@@ -245,12 +254,8 @@ def collect(entry, employer_name, format_name, payment_date):
     if not roster or sum(roster.values()) != len(entry.employees):
         issues.add("invalid_roster")
     headers = source_headers(entry, roster)
-    fixture = (
-        entry.name.startswith(FIXTURE_PREFIX)
-        and all(header.name.startswith(FIXTURE_PREFIX) for header in headers)
-        and fixture_allowed(entry.company, roster, employer, provider, country, export_format)
-    )
-    if not fixture:
+    basis = fixture_basis(entry, roster, headers, employer, provider, country, export_format)
+    if not basis:
         issues.add("business_payable_unresolved")
     if export_format.disabled:
         issues.add("format_disabled")
@@ -265,12 +270,30 @@ def collect(entry, employer_name, format_name, payment_date):
 
     rows = []
     inputs = []
+    adcb_employees = []
     for employee, count in sorted(roster.items()):
-        row, resolved = normalized_line(entry, employee, by_employee[employee], count > 1, context, fixture)
+        row, resolved, adcb_employee = normalized_line(entry, employee, by_employee[employee], count > 1, context, basis)
         rows.append(row)
         inputs.append(resolved)
+        if adcb_employee:
+            adcb_employees.append(adcb_employee)
+    adapter_payload = {}
+    if basis in adcb.ADCB_FORMATS:
+        account = frappe.db.get_value("Bank Account", employer.bank_account, ("bank", "iban"),
+                                      as_dict=True, for_update=True)
+        profiles = current_records(EMPLOYEE, {"company": entry.company, "employer_profile": employer.name},
+                                   ["employee", "disabled", "valid_from", "valid_to"])
+        profile_roster = {profile.employee for profile in profiles if active(profile, date)}
+        adcb.validate_scope(entry, employer, provider, country, account, roster, profile_roster, issues)
+        identities = {employee["recipient"][0] for employee in adcb_employees}
+        if len(identities) != len(adcb_employees):
+            issues.add("adcb_duplicate_employee_id")
+        adapter_payload["adcb"] = {
+            "employer_id": adcb.employer_id(employer.registration_id), "funding_iban": account.iban,
+            "employees": adcb_employees,
+        }
     voucher_state, voucher_total, voucher_candidates = observe(entry)
-    if fixture and voucher_state != "none_observed":
+    if basis and voucher_state != "none_observed":
         if voucher_total is None or decimal(voucher_total) != decimal(total(rows, "payable")):
             issues.add("fixture_voucher_reconciliation")
     fields = {
@@ -279,7 +302,7 @@ def collect(entry, employer_name, format_name, payment_date):
         "period_end": entry.end_date, "issues": ", ".join(sorted(issues)),
         "net_total": total(rows, "net_pay"), "rounded_total": total(rows, "rounded_total"),
         "erp_voucher_total": voucher_total, "erp_voucher_state": voucher_state,
-        "payable_basis": FIXTURE_KEY if fixture else None,
+        "payable_basis": basis or None,
         "payable_total": total(rows, "payable") if not issues and all(not row["issues"] for row in rows) else None,
     }
     snapshot = encode({
@@ -289,6 +312,7 @@ def collect(entry, employer_name, format_name, payment_date):
         "payroll_roster": sorted(roster.items()), "roster_policy": "payroll_entry_employees",
         "employer": employer, "provider": provider, "country": country, "format": export_format,
         "payment_date": payment_date, "voucher_candidates": voucher_candidates, "batch": fields, "lines": rows, "resolved_inputs": inputs,
+        **adapter_payload,
     })
     return fields, rows, snapshot
 
