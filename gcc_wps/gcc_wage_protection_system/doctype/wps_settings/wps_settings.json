@@ -1,0 +1,58 @@
+{
+  "doctype": "DocType",
+  "name": "WPS Settings",
+  "module": "GCC Wage Protection System",
+  "engine": "InnoDB",
+  "creation": "2027-01-01 00:00:00.000000",
+  "modified": "2027-01-01 00:00:00.000000",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "index_web_pages_for_search": 0,
+  "field_order": [
+    "production_formats_enabled",
+    "allow_synthetic_formats",
+    "production_environment",
+    "retention_days"
+  ],
+  "fields": [
+    {
+      "fieldname": "production_formats_enabled",
+      "fieldtype": "Check",
+      "label": "Production Formats Enabled",
+      "reqd": 1,
+      "default": "0",
+      "read_only": 1
+    },
+    {
+      "fieldname": "allow_synthetic_formats",
+      "fieldtype": "Check",
+      "label": "Allow Synthetic Formats",
+      "reqd": 1,
+      "default": "0"
+    },
+    {
+      "fieldname": "production_environment",
+      "fieldtype": "Check",
+      "label": "Production Environment",
+      "reqd": 1,
+      "default": "0",
+      "read_only": 1
+    },
+    {
+      "fieldname": "retention_days",
+      "fieldtype": "Int",
+      "label": "Retention Days"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "WPS Configuration Manager",
+      "read": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "show_name_in_global_search": 0,
+  "issingle": 1
+}

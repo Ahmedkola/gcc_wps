@@ -1,0 +1,149 @@
+{
+  "doctype": "DocType",
+  "name": "WPS Salary Component Mapping",
+  "module": "GCC Wage Protection System",
+  "engine": "InnoDB",
+  "creation": "2027-01-01 00:00:00.000000",
+  "modified": "2027-01-01 00:00:00.000000",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "index_web_pages_for_search": 0,
+  "field_order": [
+    "company",
+    "country",
+    "employer_profile",
+    "export_format",
+    "salary_component",
+    "direction",
+    "provider_category",
+    "inclusion_policy",
+    "valid_from",
+    "valid_to",
+    "disabled",
+    "scope_key"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "country",
+      "fieldtype": "Link",
+      "label": "Country",
+      "options": "Country",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "employer_profile",
+      "fieldtype": "Link",
+      "label": "Employer Profile",
+      "options": "WPS Employer Profile",
+      "search_index": 1
+    },
+    {
+      "fieldname": "export_format",
+      "fieldtype": "Link",
+      "label": "Export Format",
+      "options": "WPS Export Format",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "salary_component",
+      "fieldtype": "Link",
+      "label": "Salary Component",
+      "options": "Salary Component",
+      "reqd": 1,
+      "in_list_view": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "direction",
+      "fieldtype": "Select",
+      "label": "Direction",
+      "options": "earning\ndeduction\nemployer_contribution\nother",
+      "reqd": 1
+    },
+    {
+      "fieldname": "provider_category",
+      "fieldtype": "Data",
+      "label": "Provider Category",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "inclusion_policy",
+      "fieldtype": "Select",
+      "label": "Inclusion Policy",
+      "options": "include\nexclude\nreview_required",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_from",
+      "fieldtype": "Date",
+      "label": "Valid From",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_to",
+      "fieldtype": "Date",
+      "label": "Valid To"
+    },
+    {
+      "fieldname": "disabled",
+      "fieldtype": "Check",
+      "label": "Disabled",
+      "reqd": 1,
+      "default": "1",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "scope_key",
+      "fieldtype": "Data",
+      "label": "Scope Key",
+      "reqd": 1,
+      "read_only": 1,
+      "hidden": 1,
+      "no_copy": 1,
+      "search_index": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "WPS Configuration Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "select": 1
+    },
+    {
+      "role": "WPS Payroll Maker",
+      "read": 1,
+      "select": 1
+    },
+    {
+      "role": "WPS Payroll Approver",
+      "read": 1,
+      "select": 1
+    },
+    {
+      "role": "WPS Auditor",
+      "read": 1,
+      "select": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "show_name_in_global_search": 0,
+  "autoname": "hash",
+  "search_fields": "salary_component,provider_category",
+  "title_field": "salary_component",
+  "show_title_field_in_link": 1
+}

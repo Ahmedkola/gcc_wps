@@ -1,0 +1,191 @@
+{
+  "doctype": "DocType",
+  "name": "WPS Employer Profile",
+  "module": "GCC Wage Protection System",
+  "engine": "InnoDB",
+  "creation": "2027-01-01 00:00:00.000000",
+  "modified": "2027-01-01 00:00:00.000000",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "index_web_pages_for_search": 0,
+  "field_order": [
+    "company",
+    "country",
+    "employer_code",
+    "legal_name",
+    "registration_type",
+    "registration_id",
+    "payer_company",
+    "payer_code",
+    "provider",
+    "bank_account",
+    "currency",
+    "valid_from",
+    "valid_to",
+    "disabled",
+    "synthetic_only",
+    "scope_key"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "country",
+      "fieldtype": "Link",
+      "label": "Country",
+      "options": "Country",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "employer_code",
+      "fieldtype": "Data",
+      "label": "Employer Code",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "legal_name",
+      "fieldtype": "Data",
+      "label": "Legal Name",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "registration_type",
+      "fieldtype": "Data",
+      "label": "Registration Type",
+      "reqd": 1
+    },
+    {
+      "fieldname": "registration_id",
+      "fieldtype": "Data",
+      "label": "Registration ID",
+      "reqd": 1,
+      "permlevel": 1
+    },
+    {
+      "fieldname": "payer_company",
+      "fieldtype": "Link",
+      "label": "Payer Company",
+      "options": "Company",
+      "reqd": 1,
+      "ignore_user_permissions": 1
+    },
+    {
+      "fieldname": "payer_code",
+      "fieldtype": "Data",
+      "label": "Payer Code",
+      "reqd": 1,
+      "permlevel": 1
+    },
+    {
+      "fieldname": "provider",
+      "fieldtype": "Link",
+      "label": "Provider",
+      "options": "WPS Provider",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "bank_account",
+      "fieldtype": "Link",
+      "label": "Bank Account",
+      "options": "Bank Account",
+      "reqd": 1,
+      "permlevel": 1
+    },
+    {
+      "fieldname": "currency",
+      "fieldtype": "Link",
+      "label": "Currency",
+      "options": "Currency",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_from",
+      "fieldtype": "Date",
+      "label": "Valid From",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_to",
+      "fieldtype": "Date",
+      "label": "Valid To"
+    },
+    {
+      "fieldname": "disabled",
+      "fieldtype": "Check",
+      "label": "Disabled",
+      "reqd": 1,
+      "default": "1",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "synthetic_only",
+      "fieldtype": "Check",
+      "label": "Synthetic Only",
+      "reqd": 1,
+      "default": "0"
+    },
+    {
+      "fieldname": "scope_key",
+      "fieldtype": "Data",
+      "label": "Scope Key",
+      "reqd": 1,
+      "read_only": 1,
+      "hidden": 1,
+      "no_copy": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "WPS Configuration Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "select": 1
+    },
+    {
+      "role": "WPS Payroll Maker",
+      "read": 1,
+      "select": 1
+    },
+    {
+      "role": "WPS Payroll Approver",
+      "read": 1,
+      "select": 1
+    },
+    {
+      "role": "WPS Finance",
+      "read": 1,
+      "select": 1
+    },
+    {
+      "role": "WPS Auditor",
+      "read": 1,
+      "select": 1
+    },
+    {
+      "role": "WPS Configuration Manager",
+      "permlevel": 1,
+      "read": 1,
+      "select": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "show_name_in_global_search": 0,
+  "autoname": "hash",
+  "search_fields": "legal_name,employer_code",
+  "title_field": "legal_name",
+  "show_title_field_in_link": 1
+}

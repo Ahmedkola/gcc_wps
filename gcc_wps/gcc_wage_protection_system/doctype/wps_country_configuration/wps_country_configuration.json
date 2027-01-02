@@ -1,0 +1,167 @@
+{
+  "doctype": "DocType",
+  "name": "WPS Country Configuration",
+  "module": "GCC Wage Protection System",
+  "engine": "InnoDB",
+  "creation": "2027-01-01 00:00:00.000000",
+  "modified": "2027-01-01 00:00:00.000000",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "index_web_pages_for_search": 0,
+  "field_order": [
+    "country",
+    "country_code",
+    "rule_family",
+    "currency",
+    "timezone",
+    "date_basis",
+    "valid_from",
+    "valid_to",
+    "source_reference",
+    "source_revision",
+    "approved_by",
+    "approved_on",
+    "disabled",
+    "synthetic_only",
+    "scope_key"
+  ],
+  "fields": [
+    {
+      "fieldname": "country",
+      "fieldtype": "Link",
+      "label": "Country",
+      "options": "Country",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "country_code",
+      "fieldtype": "Data",
+      "label": "Country Code",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "rule_family",
+      "fieldtype": "Select",
+      "label": "Rule Family",
+      "options": "wage_protection\nroster\nidentity\ncalendar",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "currency",
+      "fieldtype": "Link",
+      "label": "Currency",
+      "options": "Currency",
+      "reqd": 1
+    },
+    {
+      "fieldname": "timezone",
+      "fieldtype": "Data",
+      "label": "Timezone",
+      "reqd": 1,
+      "description": "Enter an IANA timezone, such as Asia/Dubai."
+    },
+    {
+      "fieldname": "date_basis",
+      "fieldtype": "Select",
+      "label": "Date Basis",
+      "options": "payroll_period_end\npayment_date\nowner_defined",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_from",
+      "fieldtype": "Date",
+      "label": "Valid From",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_to",
+      "fieldtype": "Date",
+      "label": "Valid To"
+    },
+    {
+      "fieldname": "source_reference",
+      "fieldtype": "Small Text",
+      "label": "Source Reference",
+      "reqd": 1,
+      "description": "For an owner-defined date basis, add a line beginning with Rationale: and explain the rule."
+    },
+    {
+      "fieldname": "source_revision",
+      "fieldtype": "Data",
+      "label": "Source Revision"
+    },
+    {
+      "fieldname": "approved_by",
+      "fieldtype": "Link",
+      "label": "Approved By",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "approved_on",
+      "fieldtype": "Datetime",
+      "label": "Approved On",
+      "read_only": 1
+    },
+    {
+      "fieldname": "disabled",
+      "fieldtype": "Check",
+      "label": "Disabled",
+      "reqd": 1,
+      "default": "1",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "synthetic_only",
+      "fieldtype": "Check",
+      "label": "Synthetic Only",
+      "reqd": 1,
+      "default": "0"
+    },
+    {
+      "fieldname": "scope_key",
+      "fieldtype": "Data",
+      "label": "Scope Key",
+      "reqd": 1,
+      "read_only": 1,
+      "hidden": 1,
+      "no_copy": 1,
+      "search_index": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "WPS Configuration Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "select": 1
+    },
+    {
+      "role": "WPS Payroll Maker",
+      "select": 1
+    },
+    {
+      "role": "WPS Payroll Approver",
+      "select": 1
+    },
+    {
+      "role": "WPS Finance",
+      "select": 1
+    },
+    {
+      "role": "WPS Auditor",
+      "select": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "show_name_in_global_search": 0,
+  "autoname": "hash",
+  "search_fields": "country_code,rule_family",
+  "title_field": "country_code",
+  "show_title_field_in_link": 1
+}

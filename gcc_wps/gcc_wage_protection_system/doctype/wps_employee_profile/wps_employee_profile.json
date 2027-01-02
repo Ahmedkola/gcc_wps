@@ -1,0 +1,175 @@
+{
+  "doctype": "DocType",
+  "name": "WPS Employee Profile",
+  "module": "GCC Wage Protection System",
+  "engine": "InnoDB",
+  "creation": "2027-01-01 00:00:00.000000",
+  "modified": "2027-01-01 00:00:00.000000",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "index_web_pages_for_search": 0,
+  "field_order": [
+    "company",
+    "employer_profile",
+    "employee",
+    "country",
+    "identity_type",
+    "identity_value",
+    "beneficiary_name",
+    "account_type",
+    "account_value",
+    "account_currency",
+    "valid_from",
+    "valid_to",
+    "source_reference",
+    "disabled",
+    "scope_key"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "employer_profile",
+      "fieldtype": "Link",
+      "label": "Employer Profile",
+      "options": "WPS Employer Profile",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "employee",
+      "fieldtype": "Link",
+      "label": "Employee",
+      "options": "Employee",
+      "reqd": 1,
+      "in_list_view": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "country",
+      "fieldtype": "Link",
+      "label": "Country",
+      "options": "Country",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "identity_type",
+      "fieldtype": "Data",
+      "label": "Identity Type",
+      "reqd": 1
+    },
+    {
+      "fieldname": "identity_value",
+      "fieldtype": "Data",
+      "label": "Identity Value",
+      "reqd": 1,
+      "permlevel": 1
+    },
+    {
+      "fieldname": "beneficiary_name",
+      "fieldtype": "Data",
+      "label": "Beneficiary Name"
+    },
+    {
+      "fieldname": "account_type",
+      "fieldtype": "Select",
+      "label": "Account Type",
+      "options": "employee_account\npay_card\nprovider_reference\nother",
+      "reqd": 1
+    },
+    {
+      "fieldname": "account_value",
+      "fieldtype": "Data",
+      "label": "Account Value",
+      "reqd": 1,
+      "permlevel": 1
+    },
+    {
+      "fieldname": "account_currency",
+      "fieldtype": "Link",
+      "label": "Account Currency",
+      "options": "Currency",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_from",
+      "fieldtype": "Date",
+      "label": "Valid From",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_to",
+      "fieldtype": "Date",
+      "label": "Valid To"
+    },
+    {
+      "fieldname": "source_reference",
+      "fieldtype": "Small Text",
+      "label": "Source Reference"
+    },
+    {
+      "fieldname": "disabled",
+      "fieldtype": "Check",
+      "label": "Disabled",
+      "reqd": 1,
+      "default": "1",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "scope_key",
+      "fieldtype": "Data",
+      "label": "Scope Key",
+      "reqd": 1,
+      "read_only": 1,
+      "hidden": 1,
+      "no_copy": 1,
+      "search_index": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "WPS Configuration Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "select": 1
+    },
+    {
+      "role": "WPS Payroll Maker",
+      "read": 1,
+      "select": 1
+    },
+    {
+      "role": "WPS Payroll Approver",
+      "read": 1,
+      "select": 1
+    },
+    {
+      "role": "WPS Auditor",
+      "read": 1,
+      "select": 1
+    },
+    {
+      "role": "WPS Configuration Manager",
+      "permlevel": 1,
+      "read": 1,
+      "select": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "show_name_in_global_search": 0,
+  "autoname": "hash",
+  "search_fields": "employee",
+  "title_field": "employee",
+  "show_title_field_in_link": 1
+}

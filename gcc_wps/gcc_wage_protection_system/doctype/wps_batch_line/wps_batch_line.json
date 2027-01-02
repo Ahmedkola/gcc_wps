@@ -1,0 +1,165 @@
+{
+ "doctype": "DocType",
+ "name": "WPS Batch Line",
+ "module": "GCC Wage Protection System",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "salary_slip",
+  "period_start",
+  "period_end",
+  "coverage",
+  "payroll_frequency",
+  "source_status",
+  "withholding_reference",
+  "gross_pay",
+  "total_deduction",
+  "net_pay",
+  "rounded_total",
+  "payable",
+  "total_working_days",
+  "payment_days",
+  "leave_without_pay",
+  "absent_days",
+  "unmarked_days",
+  "issues",
+  "source_references",
+  "components"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "read_only": 1,
+   "options": "Employee",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "salary_slip",
+   "fieldtype": "Link",
+   "label": "Salary Slip",
+   "read_only": 1,
+   "options": "Salary Slip",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "period_start",
+   "fieldtype": "Date",
+   "label": "Period Start",
+   "read_only": 1
+  },
+  {
+   "fieldname": "period_end",
+   "fieldtype": "Date",
+   "label": "Period End",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coverage",
+   "fieldtype": "Data",
+   "label": "Coverage",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "payroll_frequency",
+   "fieldtype": "Data",
+   "label": "Payroll Frequency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_status",
+   "fieldtype": "Data",
+   "label": "Source Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "withholding_reference",
+   "fieldtype": "Data",
+   "label": "Withholding Reference",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gross_pay",
+   "fieldtype": "Data",
+   "label": "Gross Pay",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_deduction",
+   "fieldtype": "Data",
+   "label": "Total Deduction",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_pay",
+   "fieldtype": "Data",
+   "label": "Net Pay",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rounded_total",
+   "fieldtype": "Data",
+   "label": "Rounded Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payable",
+   "fieldtype": "Data",
+   "label": "Payable",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_working_days",
+   "fieldtype": "Data",
+   "label": "Total Working Days",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_days",
+   "fieldtype": "Data",
+   "label": "Payment Days",
+   "read_only": 1
+  },
+  {
+   "fieldname": "leave_without_pay",
+   "fieldtype": "Data",
+   "label": "Leave Without Pay",
+   "read_only": 1
+  },
+  {
+   "fieldname": "absent_days",
+   "fieldtype": "Data",
+   "label": "Absent Days",
+   "read_only": 1
+  },
+  {
+   "fieldname": "unmarked_days",
+   "fieldtype": "Data",
+   "label": "Unmarked Days",
+   "read_only": 1
+  },
+  {
+   "fieldname": "issues",
+   "fieldtype": "Small Text",
+   "label": "Issues",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_references",
+   "fieldtype": "Small Text",
+   "label": "Source References",
+   "read_only": 1
+  },
+  {
+   "fieldname": "components",
+   "fieldtype": "Long Text",
+   "label": "Components",
+   "read_only": 1
+  }
+ ],
+ "permissions": [],
+ "istable": 1,
+ "allow_rename": 0
+}

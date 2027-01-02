@@ -1,0 +1,327 @@
+{
+ "doctype": "DocType",
+ "name": "WPS Batch",
+ "module": "GCC Wage Protection System",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "payroll_entry",
+  "employer_profile",
+  "provider",
+  "export_format",
+  "currency",
+  "supersedes",
+  "prepared_by",
+  "approved_by",
+  "artifact",
+  "period_start",
+  "period_end",
+  "payment_date",
+  "rule_date",
+  "approved_on",
+  "channel",
+  "format_version",
+  "scope_key",
+  "revision_key",
+  "source_digest",
+  "approved_digest",
+  "phase_state",
+  "dispatch_state",
+  "payment_state",
+  "net_total",
+  "rounded_total",
+  "erp_voucher_state",
+  "erp_voucher_total",
+  "payable_total",
+  "payable_basis",
+  "artifact_digest",
+  "artifact_total",
+  "revision",
+  "artifact_size",
+  "artifact_count",
+  "issues",
+  "snapshot",
+  "lines"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "read_only": 1,
+   "options": "Company",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "payroll_entry",
+   "fieldtype": "Link",
+   "label": "Payroll Entry",
+   "read_only": 1,
+   "options": "Payroll Entry",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "employer_profile",
+   "fieldtype": "Link",
+   "label": "Employer Profile",
+   "read_only": 1,
+   "options": "WPS Employer Profile"
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Link",
+   "label": "Provider",
+   "read_only": 1,
+   "options": "WPS Provider"
+  },
+  {
+   "fieldname": "export_format",
+   "fieldtype": "Link",
+   "label": "Export Format",
+   "read_only": 1,
+   "options": "WPS Export Format"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "read_only": 1,
+   "options": "Currency"
+  },
+  {
+   "fieldname": "supersedes",
+   "fieldtype": "Link",
+   "label": "Supersedes",
+   "read_only": 1,
+   "options": "WPS Batch"
+  },
+  {
+   "fieldname": "prepared_by",
+   "fieldtype": "Link",
+   "label": "Prepared By",
+   "read_only": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "read_only": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "artifact",
+   "fieldtype": "Link",
+   "label": "Artifact",
+   "read_only": 1,
+   "options": "File",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "period_start",
+   "fieldtype": "Date",
+   "label": "Period Start",
+   "read_only": 1
+  },
+  {
+   "fieldname": "period_end",
+   "fieldtype": "Date",
+   "label": "Period End",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_date",
+   "fieldtype": "Date",
+   "label": "Payment Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rule_date",
+   "fieldtype": "Date",
+   "label": "Rule Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "channel",
+   "fieldtype": "Data",
+   "label": "Channel",
+   "read_only": 1
+  },
+  {
+   "fieldname": "format_version",
+   "fieldtype": "Data",
+   "label": "Format Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "scope_key",
+   "fieldtype": "Data",
+   "label": "Scope Key",
+   "read_only": 1,
+   "hidden": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "revision_key",
+   "fieldtype": "Data",
+   "label": "Revision Key",
+   "read_only": 1,
+   "hidden": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "source_digest",
+   "fieldtype": "Data",
+   "label": "Source Digest",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "approved_digest",
+   "fieldtype": "Data",
+   "label": "Approved Digest",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "phase_state",
+   "fieldtype": "Data",
+   "label": "Phase State",
+   "read_only": 1,
+   "in_list_view": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "dispatch_state",
+   "fieldtype": "Data",
+   "label": "Dispatch State",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_state",
+   "fieldtype": "Data",
+   "label": "Payment State",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_total",
+   "fieldtype": "Data",
+   "label": "Net Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rounded_total",
+   "fieldtype": "Data",
+   "label": "Rounded Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "erp_voucher_total",
+   "fieldtype": "Data",
+   "label": "Erp Voucher Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payable_total",
+   "fieldtype": "Data",
+   "label": "Payable Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payable_basis",
+   "fieldtype": "Data",
+   "label": "Payable Basis",
+   "read_only": 1
+  },
+  {
+   "fieldname": "artifact_digest",
+   "fieldtype": "Data",
+   "label": "Artifact Digest",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "artifact_total",
+   "fieldtype": "Data",
+   "label": "Artifact Total",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "revision",
+   "fieldtype": "Int",
+   "label": "Revision",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "artifact_size",
+   "fieldtype": "Int",
+   "label": "Artifact Size",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "artifact_count",
+   "fieldtype": "Int",
+   "label": "Artifact Count",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "issues",
+   "fieldtype": "Small Text",
+   "label": "Issues",
+   "read_only": 1
+  },
+  {
+   "fieldname": "snapshot",
+   "fieldtype": "Long Text",
+   "label": "Snapshot",
+   "read_only": 1,
+   "hidden": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Lines",
+   "read_only": 1,
+   "options": "WPS Batch Line"
+  },
+  {
+   "fieldname": "erp_voucher_state",
+   "fieldtype": "Data",
+   "label": "ERP Voucher State",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "WPS Payroll Maker",
+   "read": 1
+  },
+  {
+   "role": "WPS Payroll Approver",
+   "read": 1
+  },
+  {
+   "role": "WPS Finance",
+   "read": 1
+  },
+  {
+   "role": "WPS Auditor",
+   "read": 1
+  }
+ ],
+ "istable": 0,
+ "allow_rename": 0,
+ "is_submittable": 1,
+ "protect_attached_files": 1
+}
